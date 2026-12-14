@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build
+      - name: Unit tests (no model needed)
+        run: npm test
+
+  attribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No tool attribution in tree or history
+        run: |
+          if git grep -niE 'co-authored-by|generated with' -- . ':(exclude).github/workflows/ci.yml'; then
+            echo "::error::tool-attribution string found in tree"; exit 1
+          fi
+          if git log --format='%B' | grep -niE 'co-authored-by|generated with'; then
+            echo "::error::tool-attribution string found in commit messages"; exit 1
+          fi
+          echo "attribution clean"

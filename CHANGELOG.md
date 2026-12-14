@@ -1,0 +1,3 @@
+# Changelog
+
+2026-12-14 | initial build | Site-grounded chat on @tensorpass/aiconnect 0.1.23, answered by a local model through Ollama with no wallet, account or API key. ProviderSession adapter for Ollama's OpenAI-compatible endpoint (src/ollama.ts), BM25 retriever over 16 sample pages (src/retriever.ts), retrieval and agentic chat modes (src/chat.ts), a CLI (src/cli.ts), and a 30-question eval (eval/). First real eval run, qwen2.5:3b-instruct, retrieval mode: accuracy 90% (19/21), grounding 90%, refusal 100% (9/9), 1 over-refusal, latency p50 826 ms / p95 1286 ms, 409 in / 26 out tokens. Unit tests for the retriever and the session adapter (no model needed). CI: typecheck, build, tests, attribution.

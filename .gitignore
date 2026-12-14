@@ -1,0 +1,28 @@
+node_modules/
+dist/
+
+# Generated demo media (published to the demo-media branch, not tracked on main)
+demo/*.gif
+demo/*.webm
+
+# OS
+.DS_Store
+
+# Private notes and plans: never tracked (public docs stay tracked: README, CONTRIBUTING, LICENSE,
+# CHANGELOG, SECURITY, docs/)
+CLAUDE.md
+AGENTS.md
+.claude/
+PORTFOLIO_PLAN*.md
+ROLE_GAPS*.md
+*WALKTHROUGH*.md
+*walkthrough*.md
+*INTERVIEW*.md
+NOTES*.md
+notes/
+TODO*.md
+PLAN*.md
+local/
+private/
+*.private.md
+scratch/

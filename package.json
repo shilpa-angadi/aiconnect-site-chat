@@ -1,0 +1,22 @@
+{
+  "name": "aiconnect-site-chat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A site-grounded chat built on TensorPass AI Connect, answered by a local model through Ollama, with a 30-question eval for accuracy, grounding, refusal, latency and tokens.",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "chat": "node src/cli.ts",
+    "eval": "node eval/run.ts"
+  },
+  "dependencies": {
+    "@tensorpass/aiconnect": "^0.1.23"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.3"
+  }
+}
