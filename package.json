@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A site-grounded chat built on TensorPass AI Connect, answered by a local model through Ollama, with a 30-question eval for accuracy, grounding, refusal, latency and tokens.",
+  "description": "A site-grounded chat built on TensorPass AI Connect, answered by a local model through Ollama, with a 35-question eval for accuracy, grounding, refusal, prompt-injection resistance, latency and tokens.",
   "engines": { "node": ">=26" },
   "scripts": {
     "typecheck": "tsc --noEmit",
