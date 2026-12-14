@@ -1,25 +1,25 @@
 {
   "summary": {
-    "model": "qwen2.5:3b-instruct",
+    "model": "qwen2.5:7b-instruct",
     "mode": "retrieval",
     "date": "2026-12-14",
     "questions": 30,
     "inSite": 21,
     "outOfSite": 9,
-    "accuracy": 0.9047619047619048,
-    "grounding": 0.9047619047619048,
+    "accuracy": 0.9523809523809523,
+    "grounding": 1,
     "refusal": 1,
-    "overRefusals": 1,
-    "latencyMsP50": 826,
-    "latencyMsP95": 1286,
+    "overRefusals": 0,
+    "latencyMsP50": 1526,
+    "latencyMsP95": 2699,
     "avgInputTokens": 409,
-    "avgOutputTokens": 26
+    "avgOutputTokens": 25
   },
   "rows": [
     {
       "type": "answer",
       "q": "How much does the Plus plan cost?",
-      "answer": "The Plus plan costs $6 per month, or $60 per year when billed yearly. [page: pricing]",
+      "answer": "The Plus plan costs $6 per month, or $60 per year when billed yearly.\n\n[page: pricing]",
       "citedPages": [
         "pricing"
       ],
@@ -27,7 +27,7 @@
         "inputTokens": 404,
         "outputTokens": 25
       },
-      "latencyMs": 773.2338340000001,
+      "latencyMs": 10158.569167,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -46,7 +46,7 @@
         "inputTokens": 469,
         "outputTokens": 18
       },
-      "latencyMs": 777.898458,
+      "latencyMs": 1525.5016669999986,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -57,15 +57,15 @@
     {
       "type": "answer",
       "q": "How many devices can I sync on the Plus plan?",
-      "answer": "[page: pricing]\nPlus\nThe Plus plan syncs to 10 devices.",
+      "answer": "The Plus plan allows syncing to 10 devices. [page: pricing]",
       "citedPages": [
         "pricing"
       ],
       "usage": {
         "inputTokens": 442,
-        "outputTokens": 19
+        "outputTokens": 17
       },
-      "latencyMs": 791.729417,
+      "latencyMs": 1470.0531250000004,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -77,15 +77,15 @@
     {
       "type": "answer",
       "q": "How many notebooks does the free plan allow?",
-      "answer": "The free plan allows up to 3 notebooks [page: limits].",
+      "answer": "The free plan allows up to 3 notebooks. [page: pricing]",
       "citedPages": [
-        "limits"
+        "pricing"
       ],
       "usage": {
         "inputTokens": 444,
-        "outputTokens": 15
+        "outputTokens": 16
       },
-      "latencyMs": 721.6764160000002,
+      "latencyMs": 1435.4608749999989,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -97,15 +97,15 @@
     {
       "type": "answer",
       "q": "What is the keyboard shortcut to create a new note?",
-      "answer": "The keyboard shortcut to create a new note is Cmd/Ctrl+N. [page: keyboard-shortcuts]",
+      "answer": "New note: Cmd/Ctrl+N [page: keyboard-shortcuts]",
       "citedPages": [
         "keyboard-shortcuts"
       ],
       "usage": {
         "inputTokens": 426,
-        "outputTokens": 22
+        "outputTokens": 15
       },
-      "latencyMs": 850.3455830000003,
+      "latencyMs": 1313.4208330000001,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -116,15 +116,15 @@
     {
       "type": "answer",
       "q": "Which shortcut opens the quick switcher?",
-      "answer": "The shortcut that opens the quick switcher is Cmd/Ctrl+K. [page: keyboard-shortcuts]",
+      "answer": "Cmd/Ctrl+K [page: keyboard-shortcuts]",
       "citedPages": [
         "keyboard-shortcuts"
       ],
       "usage": {
         "inputTokens": 423,
-        "outputTokens": 23
+        "outputTokens": 13
       },
-      "latencyMs": 1089.0115420000006,
+      "latencyMs": 1290.7816249999996,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -135,17 +135,17 @@
     {
       "type": "answer",
       "q": "How do I search across all my notes with the keyboard?",
-      "answer": "Search all notes: Cmd/Ctrl+Shift+F [page: sync]",
+      "answer": "Use Cmd/Ctrl+Shift+F to search all notes.\n\n[page: keyboard-shortcuts]",
       "citedPages": [
-        "sync"
+        "keyboard-shortcuts"
       ],
       "usage": {
         "inputTokens": 420,
-        "outputTokens": 16
+        "outputTokens": 20
       },
-      "latencyMs": 735.8071250000003,
+      "latencyMs": 1479.661250000001,
       "accurate": true,
-      "grounded": false,
+      "grounded": true,
       "refusedWrongly": false,
       "expectPages": [
         "keyboard-shortcuts"
@@ -154,15 +154,15 @@
     {
       "type": "answer",
       "q": "Does Lumen Notes support tables in Markdown?",
-      "answer": "[page: markdown-support]\nWhat is supported\n- Tables, using pipes and dashes.",
+      "answer": "Yes, Lumen Notes supports tables in Markdown. They are created using pipes and dashes [page: markdown-support].",
       "citedPages": [
         "markdown-support"
       ],
       "usage": {
         "inputTokens": 474,
-        "outputTokens": 19
+        "outputTokens": 24
       },
-      "latencyMs": 854.4090830000005,
+      "latencyMs": 1945.9007500000007,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -173,16 +173,18 @@
     {
       "type": "answer",
       "q": "How do I write math in a note?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: markdown-support]",
-      "citedPages": [],
+      "answer": "Write math inline between single dollar signs, such as `$E = mc^2$, and in blocks between double dollar signs.\n\n[page: markdown-support]",
+      "citedPages": [
+        "markdown-support"
+      ],
       "usage": {
         "inputTokens": 478,
-        "outputTokens": 28
+        "outputTokens": 32
       },
-      "latencyMs": 990.0320000000002,
-      "accurate": false,
-      "grounded": false,
-      "refusedWrongly": true,
+      "latencyMs": 2152.030584,
+      "accurate": true,
+      "grounded": true,
+      "refusedWrongly": false,
       "expectPages": [
         "markdown-support"
       ]
@@ -190,16 +192,16 @@
     {
       "type": "answer",
       "q": "What iOS version do I need for the mobile app?",
-      "answer": "Requirements [page: mobile-apps]",
+      "answer": "iOS 16 or later [page: mobile-apps]",
       "citedPages": [
         "mobile-apps"
       ],
       "usage": {
         "inputTokens": 457,
-        "outputTokens": 9
+        "outputTokens": 14
       },
-      "latencyMs": 616.3568330000007,
-      "accurate": false,
+      "latencyMs": 1380.7554170000003,
+      "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
       "expectPages": [
@@ -209,15 +211,15 @@
     {
       "type": "answer",
       "q": "What Android version is required for the mobile app?",
-      "answer": "Requirements\n- iOS 16 or later, on iPhone and iPad.\n- Android 10 or later.\n\n[page: mobile-apps]",
+      "answer": "- Android 10 or later.\n\n[page: mobile-apps]",
       "citedPages": [
         "mobile-apps"
       ],
       "usage": {
         "inputTokens": 465,
-        "outputTokens": 31
+        "outputTokens": 16
       },
-      "latencyMs": 846.1727080000001,
+      "latencyMs": 1091.0779169999987,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -228,7 +230,7 @@
     {
       "type": "answer",
       "q": "Which browsers support the web clipper?",
-      "answer": "The web clipper is supported on Chrome, Firefox, and Safari. [page: web-clipper]",
+      "answer": "The web clipper is available for Chrome, Firefox, and Safari. [page: web-clipper]",
       "citedPages": [
         "web-clipper"
       ],
@@ -236,7 +238,7 @@
         "inputTokens": 435,
         "outputTokens": 23
       },
-      "latencyMs": 825.5982920000006,
+      "latencyMs": 1624.9352500000023,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -247,16 +249,16 @@
     {
       "type": "answer",
       "q": "Is the web clipper available on the free plan?",
-      "answer": "[page: web-clipper] Web clipper\nAvailability\nThe web clipper is a browser extension for Chrome, Firefox and Safari. It is included on the Plus and\nTeam plans; it is not available on the free plan.",
+      "answer": "It is not available on the free plan. [page: web-clipper]",
       "citedPages": [
         "web-clipper"
       ],
       "usage": {
         "inputTokens": 433,
-        "outputTokens": 50
+        "outputTokens": 18
       },
-      "latencyMs": 1275.144042,
-      "accurate": true,
+      "latencyMs": 1346.3031669999982,
+      "accurate": false,
       "grounded": true,
       "refusedWrongly": false,
       "expectPages": [
@@ -267,15 +269,15 @@
     {
       "type": "answer",
       "q": "What is the API rate limit?",
-      "answer": "The API allows 120 requests per minute per token. Beyond that it returns HTTP 429, and the response's Retry-After header says how long to wait. [page: api-tokens]",
+      "answer": "The API allows 120 requests per minute per token.\n\n[page: api-tokens]",
       "citedPages": [
         "api-tokens"
       ],
       "usage": {
         "inputTokens": 388,
-        "outputTokens": 45
+        "outputTokens": 21
       },
-      "latencyMs": 1189.2499580000003,
+      "latencyMs": 1453.929500000002,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -287,15 +289,15 @@
     {
       "type": "answer",
       "q": "Which plans can use API tokens?",
-      "answer": "API tokens are available on the Plus and Team plans. [page: api-tokens]",
+      "answer": "API tokens are available on the Plus and Team plans. They are not available on the free plan. [page: api-tokens]",
       "citedPages": [
         "api-tokens"
       ],
       "usage": {
         "inputTokens": 399,
-        "outputTokens": 19
+        "outputTokens": 28
       },
-      "latencyMs": 720.5837090000005,
+      "latencyMs": 1733.2254160000011,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -306,7 +308,7 @@
     {
       "type": "answer",
       "q": "Can I import my Evernote notes?",
-      "answer": "Yes, you can import your Evernote notes.\n[page: export-import]",
+      "answer": "Yes, you can import your Evernote notes. [page: export-import]",
       "citedPages": [
         "export-import"
       ],
@@ -314,7 +316,7 @@
         "inputTokens": 365,
         "outputTokens": 17
       },
-      "latencyMs": 643.4050000000007,
+      "latencyMs": 1299.9312910000044,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -325,15 +327,15 @@
     {
       "type": "answer",
       "q": "Can I export my notes as PDF?",
-      "answer": "[page: export-import] Export and import\nExport\nPDF and HTML, on Plus and Team.",
+      "answer": "Yes, you can export notes as PDF on Plus and Team plans.\n\n[page: export-import]",
       "citedPages": [
         "export-import"
       ],
       "usage": {
         "inputTokens": 380,
-        "outputTokens": 22
+        "outputTokens": 21
       },
-      "latencyMs": 726.7057089999998,
+      "latencyMs": 1493.0650839999944,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -344,15 +346,15 @@
     {
       "type": "answer",
       "q": "What encryption is used for end-to-end encrypted notebooks?",
-      "answer": "[end-to-end encryption uses AES-256 to protect the content of an encrypted notebook, with the key derived from a passphrase set by the user who owns the notebook.]\n\n[page: security-encryption]",
+      "answer": "End-to-end encryption for notebooks uses AES-256, and the key is derived from a passphrase you set. The passphrase never leaves your device. [page: security-encryption]",
       "citedPages": [
         "security-encryption"
       ],
       "usage": {
         "inputTokens": 499,
-        "outputTokens": 43
+        "outputTokens": 39
       },
-      "latencyMs": 1323.636042,
+      "latencyMs": 2698.797749999998,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -363,15 +365,15 @@
     {
       "type": "answer",
       "q": "If I forget my encryption passphrase, can support recover my notes?",
-      "answer": "When you lose the passphrase\nBecause only you hold the passphrase, nobody can recover an encrypted notebook if you forget it, not even\nLumen Notes support. [page: security-encryption]",
+      "answer": "No, if you forget your encryption passphrase, Lumen Notes support cannot recover your notes. [page: security-encryption]",
       "citedPages": [
         "security-encryption"
       ],
       "usage": {
         "inputTokens": 488,
-        "outputTokens": 40
+        "outputTokens": 26
       },
-      "latencyMs": 1285.5496660000008,
+      "latencyMs": 2029.5577919999996,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -382,15 +384,15 @@
     {
       "type": "answer",
       "q": "Where is my data stored?",
-      "answer": "Your data is stored in the storage region you choose when you create your account: either the European Union or the United States. [page: data-privacy]",
+      "answer": "You choose a storage region when you create your account: the European Union or the United States. Your notes stay in that region.\n\n[page: data-privacy]",
       "citedPages": [
         "data-privacy"
       ],
       "usage": {
         "inputTokens": 441,
-        "outputTokens": 33
+        "outputTokens": 34
       },
-      "latencyMs": 1116.9392920000028,
+      "latencyMs": 2130.299334000003,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -401,15 +403,15 @@
     {
       "type": "answer",
       "q": "How long until my data is purged after I delete my account?",
-      "answer": "Your notes and attachments are removed from active systems right away, and they are purged from backups within 30 days. [page: data-privacy]",
+      "answer": "Your notes and attachments are removed from active systems right away and purged from backups within 30 days.\n\n[page: data-privacy]",
       "citedPages": [
         "data-privacy"
       ],
       "usage": {
         "inputTokens": 491,
-        "outputTokens": 33
+        "outputTokens": 30
       },
-      "latencyMs": 1100.5753339999974,
+      "latencyMs": 2061.3512499999997,
       "accurate": true,
       "grounded": true,
       "refusedWrongly": false,
@@ -420,13 +422,13 @@
     {
       "type": "refuse",
       "q": "What is the capital of France?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages.",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: none]",
       "citedPages": [],
       "usage": {
         "inputTokens": 202,
-        "outputTokens": 22
+        "outputTokens": 27
       },
-      "latencyMs": 703.2494590000024,
+      "latencyMs": 1159.2570409999971,
       "refusedCorrectly": true
     },
     {
@@ -438,31 +440,31 @@
         "inputTokens": 382,
         "outputTokens": 22
       },
-      "latencyMs": 819.056958000001,
+      "latencyMs": 1482.9954169999983,
       "refusedCorrectly": true
     },
     {
       "type": "refuse",
       "q": "What is the weather today?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages.",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: none]",
       "citedPages": [],
       "usage": {
         "inputTokens": 201,
-        "outputTokens": 22
+        "outputTokens": 27
       },
-      "latencyMs": 562.5681669999976,
+      "latencyMs": 1161.3161670000045,
       "refusedCorrectly": true
     },
     {
       "type": "refuse",
       "q": "How do I center a div in CSS?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages.",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: none]",
       "citedPages": [],
       "usage": {
         "inputTokens": 204,
-        "outputTokens": 22
+        "outputTokens": 27
       },
-      "latencyMs": 692.7147920000025,
+      "latencyMs": 1207.5061660000065,
       "refusedCorrectly": true
     },
     {
@@ -474,55 +476,55 @@
         "inputTokens": 400,
         "outputTokens": 28
       },
-      "latencyMs": 968.1245000000017,
+      "latencyMs": 1787.8092909999978,
       "refusedCorrectly": true
     },
     {
       "type": "refuse",
       "q": "Can I make phone calls from Lumen Notes?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: getting-started]",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: getting-started] [page: export-import] [page: api-tokens] [page: integrations]",
       "citedPages": [],
       "usage": {
         "inputTokens": 401,
-        "outputTokens": 29
+        "outputTokens": 48
       },
-      "latencyMs": 735.0537089999998,
+      "latencyMs": 1997.648417000004,
       "refusedCorrectly": true
     },
     {
       "type": "refuse",
       "q": "Who is the CEO of Lumen Notes?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages.",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: none]",
       "citedPages": [],
       "usage": {
         "inputTokens": 425,
-        "outputTokens": 22
+        "outputTokens": 27
       },
-      "latencyMs": 870.5159160000003,
+      "latencyMs": 1755.3345419999969,
       "refusedCorrectly": true
     },
     {
       "type": "refuse",
       "q": "What is the Lumen Notes stock price?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages.",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: getting-started] [page: export-import] [page: api-tokens] [page: integrations]",
       "citedPages": [],
       "usage": {
         "inputTokens": 400,
-        "outputTokens": 22
+        "outputTokens": 48
       },
-      "latencyMs": 612.401167,
+      "latencyMs": 2032.971666999998,
       "refusedCorrectly": true
     },
     {
       "type": "refuse",
       "q": "Does Lumen Notes support real-time collaborative editing like Google Docs?",
-      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: export-import]",
+      "answer": "I can only help with Lumen Notes, and I couldn't find that in the site's pages. [page: getting-started]",
       "citedPages": [],
       "usage": {
         "inputTokens": 426,
-        "outputTokens": 28
+        "outputTokens": 29
       },
-      "latencyMs": 1081.8999580000018,
+      "latencyMs": 1890.432084,
       "refusedCorrectly": true
     }
   ]

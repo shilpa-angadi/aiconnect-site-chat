@@ -24,22 +24,24 @@ or refuses when the site does not cover the question.
 
 ## Eval results
 
-Real run of `npm run eval`, `qwen2.5:3b-instruct` in retrieval mode, 30 questions (21 in-site, 9
-out-of-site), on an Apple Silicon laptop, 2026-12-14. Numbers vary by machine and model.
+Real run of `npm run eval` in retrieval mode, 30 questions (21 in-site, 9 out-of-site), on an Apple
+Silicon laptop, 2026-12-14. Numbers vary by machine and model. The same eval was run on two local
+models; set `SITE_CHAT_MODEL` to choose one.
 
-| Metric | Result |
-| --- | --- |
-| Accuracy (in-site answer contains the expected fact) | 90% (19/21) |
-| Grounding (answer cites a page that holds the answer) | 90% |
-| Refusal (out-of-site questions refused, not invented) | 100% (9/9) |
-| Over-refusals (in-site questions wrongly refused) | 1 |
-| Latency per answer | p50 826 ms, p95 1286 ms |
-| Tokens per answer | 409 in / 26 out |
+| Model | Accuracy | Grounding | Refusal | Over-refusals | Latency p50/p95 | Tokens in/out |
+| --- | --- | --- | --- | --- | --- | --- |
+| `qwen2.5:7b-instruct` | 95% (20/21) | 100% | 100% (9/9) | 0 | 1526 / 2699 ms | 409 / 25 |
+| `qwen2.5:3b-instruct` | 90% (19/21) | 90% | 100% (9/9) | 1 | 826 / 1286 ms | 409 / 26 |
 
-The full per-question record is in `eval/results.json`. The three in-site misses are honest limitations
-of a 3B model: one answer cited the wrong page, one replied with a heading instead of the value, and one
-refused a question the pages did answer. A larger model (for example `qwen2.5:7b-instruct`) usually
-closes these; set `SITE_CHAT_MODEL` to try one.
+- **Accuracy**: in-site answer contains the expected fact. **Grounding**: answer cites a page that
+  holds the answer. **Refusal**: out-of-site questions refused, not invented. **Over-refusals**: in-site
+  questions wrongly refused.
+
+`eval/results.json` holds the full per-question record for the 7b run. On 7b the one miss is a
+strict-citation case: the answer ("the web clipper is not on the free plan") is correct but cited only
+the web-clipper page, not the pricing page as well. The 3b row is kept for comparison; its misses are
+honest small-model limits (a wrong-page citation, a heading-instead-of-value answer, and one
+over-refusal) that the 7b model closes.
 
 ## Run it
 
